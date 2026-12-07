@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الإدارة | رفقة في تركيا</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
+<style>
+/* VOICE: هادئة وعملية؛ غرفة عمليات المدير بنفس ألوان الرحلة.
+   IDEA: دفتر قيادة الرحلة: صفحة حالة، ثم سجل المسافرين، ثم الإعدادات.
+   PICTURE: شريط الحالة الكبير برقم التصويت هو الصورة.
+   COLOUR & TYPE: عاجي وأزرق بوسفوري مع الأحمر للأفعال الحاسمة والذهبي للتاج؛ Tajawal.
+   LAYOUT: عمود واحد مريح على الجوال، وعمودان للمسافرين على الشاشات العريضة. */
+:root{--red:#B91C2E;--ivory:#F8F3E9;--blue:#173F4F;--gold:#C6A15B;--bg:#F8F3E9;--paper:#FFFCF7;--ink:#1b2b31;--muted:#5b676b;--line:#e4d9c6;--ok:#2f7a4f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d2430;--paper:#12313d;--ink:#F8F3E9;--muted:#b4c0c1;--line:#24495a;--ok:#6fcf97}}
+:root[data-theme=dark]{--bg:#0d2430;--paper:#12313d;--ink:#F8F3E9;--muted:#b4c0c1;--line:#24495a;--ok:#6fcf97}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{flex-wrap:wrap;background:var(--blue);color:var(--ivory);padding:calc(14px + env(safe-area-inset-top)) max(5vw,16px) 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.top b{font-size:19px;font-weight:900}.top small{display:block;color:var(--gold);font-size:13px}
+.wrap{max-width:1040px;margin:0 auto;padding:24px max(5vw,16px) 80px}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px}
+.sec h2{margin:0 0 4px;font-size:21px;font-weight:900}
+.sec .hint{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:700;font-size:15px}
+.btn:disabled{opacity:.5;pointer-events:none}
+.btn.p{background:var(--blue);border-color:var(--blue);color:var(--ivory)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}
+.btn.g{background:var(--gold);border-color:var(--gold);color:#22180a}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],input[type=password],input[type=number],textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px}
+textarea{min-height:64px;resize:vertical}
+label.f{display:grid;gap:4px;font-size:13.5px;color:var(--muted);font-weight:700}
+.status{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:800;font-size:14px;background:var(--line)}
+.pill.open{background:#d8efe0;color:#1f5c39}.pill.announced{background:var(--gold);color:#22180a}.pill.tie,.pill.paused{background:#f6d9dc;color:#7c1220}
+.big{font-size:44px;font-weight:900;line-height:1}
+.big small{font-size:18px;color:var(--muted);font-weight:700}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 16px}
+.meter i{display:block;height:100%;background:var(--red);border-radius:inherit;transition:width .6s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14.5px;display:flex;gap:6px;align-items:center}
+.chips li.y{border-color:var(--ok);color:var(--ok);font-weight:700}
+.res{display:grid;gap:10px;margin-top:10px}
+.res div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14.5px}
+.res span.t{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.res span.t i{display:block;height:100%;background:var(--gold)}
+.res b{text-align:left;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
+.tr{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;background:var(--bg)}
+.tr.off{opacity:.6}
+.trh{display:flex;gap:14px;align-items:center}
+.ph{width:72px;height:72px;border-radius:50%;flex:none;background:var(--blue);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:28px;overflow:hidden;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--gold);cursor:pointer;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph::after{content:"تغيير";position:absolute;inset:auto 0 0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;text-align:center;padding:2px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 6em;gap:10px}
+.pinrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}
+.tag{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.no{color:var(--red);border-color:var(--red)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.sw:first-of-type{border-top:0}
+.sw input{width:22px;height:22px;accent-color:var(--red)}
+.sw small{display:block;color:var(--muted)}
+.login{max-width:400px;margin:12vh auto 0;padding:0 18px;text-align:center}
+.login h1{font-size:28px;margin:12px 0 4px}
+.login form{display:grid;gap:12px;margin-top:22px}
+.err{color:var(--red);font-weight:700;min-height:24px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,160%);background:var(--blue);color:var(--ivory);padding:12px 18px;border-radius:12px;font-weight:700;transition:transform .35s;z-index:20;max-width:92vw;text-align:center;visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.modal{position:fixed;inset:0;background:rgba(8,24,31,.65);display:grid;place-items:center;padding:18px;z-index:30}
+.modal>div{background:var(--paper);border-radius:18px;padding:22px;max-width:440px;width:100%}
+.modal h3{margin:0 0 6px}.modal p{color:var(--muted);margin:0 0 14px}
+.pbar{background:#efe3c9;color:#3b2d12;text-align:center;font-size:14px;padding:8px 16px}
+.msg{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px;font-size:14px;margin:0 0 12px}
+</style>
+</head>
+<body>
+<div id="pbar" class="pbar" hidden>وضع المعاينة: لا توجد قاعدة بيانات. كلمة المرور التجريبية: <b>preview123</b></div>
+
+<section class="login" id="login">
+  <svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#C6A15B" stroke-width="1.6"><rect x="8" y="8" width="24" height="24"/><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)"/></g><path d="M14 23l3-6 3 4 3-4 3 6z" fill="#C6A15B"/></svg>
+  <h1>لوحة إدارة الرحلة</h1>
+  <p style="color:var(--muted);margin:0">رفقة في تركيا</p>
+  <form id="loginForm">
+    <input type="password" id="pw" placeholder="كلمة مرور الإدارة" autocomplete="current-password" required>
+    <button class="btn p" type="submit">دخول</button>
+    <div class="err" id="loginErr" aria-live="assertive"></div>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><div><b>لوحة الإدارة</b><small>رفقة في تركيا · المرحلة الأولى</small></div><div class="row"><a class="btn" style="color:var(--ivory);border-color:rgba(255,255,255,.3);text-decoration:none" href="./" target="_blank" rel="noopener">فتح الموقع</a><button class="btn" style="color:var(--ivory);border-color:rgba(255,255,255,.3)" id="logout" type="button">خروج</button></div></header>
+  <main class="wrap">
+    <section class="sec" id="secStatus"></section>
+    <section class="sec">
+      <h2>المسافرون والمرشحون</h2>
+      <p class="hint">كل مسافر ناخب ومرشح. الصورة تُضغط تلقائيًا. رموز الدخول تُحفظ مشفّرة، فلا يمكن عرضها لاحقًا؛ انسخ رسالة الدعوة لحظة تعيين الرمز وأرسلها لصاحبها على الخاص.</p>
+      <div class="grid" id="travelers"></div>
+      <div class="row" style="margin-top:16px"><button class="btn" type="button" id="addTr">إضافة مسافر</button></div>
+    </section>
+    <section class="sec">
+      <h2>مراحل الموقع</h2>
+      <p class="hint">المرحلة الأولى فقط منفّذة الآن. تفعيل مرحلة قبل تطويرها لا يُظهر أي شيء للمسافرين؛ يُستخدم هذا المفتاح عند إطلاقها في تحديث لاحق بنفس الرابط.</p>
+      <div id="phases"></div>
+    </section>
+    <section class="sec">
+      <h2>كلمة مرور الإدارة</h2>
+      <p class="hint">ثمانية أحرف على الأقل. بعد خمس محاولات خاطئة تُقفل اللوحة ١٥ دقيقة.</p>
+      <form class="row" id="pwForm"><input type="password" id="newPw" placeholder="كلمة المرور الجديدة" autocomplete="new-password" style="flex:1 1 220px"><button class="btn p" type="submit">تغيير</button></form>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const CFG = window.AZWA_CONFIG || {};
+let api, PW = "", data = null, busy = false;
+
+const STATUS = { draft: "لم يُفتح بعد", open: "التصويت مفتوح", paused: "متوقف مؤقتًا", closed: "اكتمل وينتظر الإعلان", announced: "أُعلن الأمير", runoff: "انتهت بتعادل، وفُتحت جولة إعادة", tie: "تعادل مستمر، القرار لك" };
+const ERR = {
+  bad_password: "كلمة المرور غير صحيحة (أو اللوحة مقفلة مؤقتًا بسبب محاولات كثيرة).",
+  missing_pins: (r) => `ما تقدر تفتح التصويت: ${r.count} ${r.count > 2 ? "مسافرين" : "مسافر"} بدون رمز دخول.`,
+  need_travelers: "لازم مسافرين نشطين اثنين على الأقل.", bad_state: "الإجراء غير متاح في الحالة الحالية.",
+  no_votes: "ما فيه أصوات للفرز.", confirm: "لم يتم التأكيد.", pin_taken: "الرمز مستخدم لمسافر آخر، اختر غيره.",
+  pin_format: "الرمز لازم يكون أربعة أرقام.", in_use: "ما يصير يُحذف لأنه شارك في انتخابات. عطّله بدلًا من الحذف.", weak: "كلمة المرور قصيرة.", unknown_action: "إجراء غير معروف."
+};
+const errMsg = (r) => { const e = ERR[r?.error]; return typeof e === "function" ? e(r) : e || "صار خطأ، حاول مرة ثانية."; };
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3400); }
+const nameOf = (id) => data?.travelers.find((t) => t.id === id)?.name || "#" + id;
+const siteURL = () => CFG.SITE_URL || new URL("./", location.href).href;
+
+function modal(html, onOk) {
+  return new Promise((res) => {
+    const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+    m.innerHTML = `<div>${html}<div class="row" style="justify-content:flex-start;margin-top:6px"><button class="btn r" data-ok type="button">تأكيد</button><button class="btn" data-no type="button">إلغاء</button></div></div>`;
+    document.body.appendChild(m);
+    const done = (v) => { m.remove(); res(v); };
+    $("[data-ok]", m).onclick = () => done(onOk ? onOk(m) : true);
+    $("[data-no]", m).onclick = () => done(false);
+    m.addEventListener("keydown", (e) => { if (e.key === "Escape") done(false); });
+    setTimeout(() => ($("input", m) || $("[data-ok]", m)).focus(), 30);
+  });
+}
+
+async function call(fn, okMsg) {
+  if (busy) return; busy = true;
+  try { const r = await fn(); if (!r?.ok) { toast(errMsg(r)); if (r?.error === "bad_password") logout(); return null; } if (okMsg) toast(okMsg); await load(); return r; }
+  catch (e) { toast("تعذّر الاتصال: " + e.message); return null; }
+  finally { busy = false; }
+}
+
+async function load() {
+  const r = await api.admin.overview(PW);
+  if (!r.ok) { toast(errMsg(r)); logout(); return; }
+  data = r; renderStatus(); if (!$("#travelers").contains(document.activeElement)) renderTravelers(); renderPhases();
+}
+
+function renderStatus() {
+  const e = data.election || {}; const n = e.voter_ids?.length || 0; const v = e.voted_count || 0;
+  const voters = data.travelers.filter((t) => e.voter_ids?.includes(t.id));
+  const res = e.results?.rows ? `<h3 style="margin:18px 0 4px;font-size:17px">نتيجة الجولة ${e.round} <small style="color:var(--muted);font-weight:500">(أعداد فقط، بدون هوية المصوّتين)</small></h3><div class="res">${e.results.rows.map((x) => {
+    const p = e.results.total ? Math.round((x.votes / e.results.total) * 100) : 0;
+    return `<div><span>${esc(nameOf(x.id))}${x.id === e.winner_id ? " 👑" : ""}</span><span class="t"><i style="width:${p}%"></i></span><b>${x.votes} · ${p}%</b></div>`;
+  }).join("")}</div>` : "";
+  const A = (act, label, cls = "") => `<button class="btn ${cls}" type="button" data-a="${act}">${label}</button>`;
+  let acts = "";
+  if (e.status === "draft") acts += A("open", "فتح التصويت", "r");
+  if (e.status === "paused") acts += A("open", "استئناف التصويت", "r");
+  if (e.status === "open") acts += A("pause", "إيقاف مؤقت");
+  if (["open", "paused"].includes(e.status) && v > 0) acts += A("finalize", "إنهاء التصويت الآن وفرز الأصوات");
+  if (e.status === "closed") acts += A("announce", "إعلان الأمير الآن", "g");
+  if (e.status === "tie") acts += A("runoff", "جولة جديدة بين المتعادلين", "p") + A("draw", "قرعة إلكترونية معلنة", "g");
+  acts += A("reset", "إعادة الانتخابات من البداية");
+  const tie = e.status === "tie" ? `<p class="hint" style="margin-top:10px">التعادل بين: <b>${esc(e.tied_ids.map(nameOf).join("، "))}</b>. القرعة تُجرى على الخادم وتظهر للجميع في حفل الإعلان.</p>` : "";
+  const win = e.winner_id && ["closed", "announced"].includes(e.status) ? `<p style="margin:10px 0 0;font-size:18px">الفائز: <b>${esc(nameOf(e.winner_id))}</b>${e.decided_by === "draw" ? " (بالقرعة)" : ""}</p>` : "";
+  $("#secStatus").innerHTML = `<div class="status"><div><h2>انتخابات أمير الرحلة</h2><span class="pill ${e.status}">${STATUS[e.status] || e.status}</span>${e.round > 1 ? ` <span class="pill">الجولة ${e.round}</span>` : ""}</div>
+    <div class="big">${v}<small> / ${n}</small></div></div>
+    <div class="meter"><i style="width:${n ? (v / n) * 100 : 0}%"></i></div>
+    <p class="hint" style="margin:0 0 8px">من صوّت ومن لم يصوّت (بدون الكشف عن الاختيار):</p>
+    <ul class="chips">${voters.map((t) => `<li class="${t.voted ? "y" : ""}">${t.voted ? "✓" : "○"} ${esc(t.name)}</li>`).join("") || "<li>لا يوجد ناخبون في هذه الجولة</li>"}</ul>
+    ${win}${tie}<div class="row" style="margin-top:14px">${acts}</div>
+    <label class="sw" style="margin-top:14px"><span><b>إعلان النتيجة تلقائيًا</b><small>عند اكتمال الأصوات يبدأ حفل التنصيب مباشرة. أطفئه إذا تبي تعلن بنفسك في وقت تختاره.</small></span><input type="checkbox" id="auto" ${e.auto_announce ? "checked" : ""}></label>${res}`;
+  $$("[data-a]", $("#secStatus")).forEach((b) => (b.onclick = () => electionAction(b.dataset.a)));
+  $("#auto").onchange = (ev) => call(() => api.admin.election(PW, ev.target.checked ? "auto_on" : "auto_off"), ev.target.checked ? "الإعلان التلقائي مفعّل" : "الإعلان صار يدويًا");
+}
+
+async function electionAction(a) {
+  const msgs = {
+    open: ["فتح التصويت؟", "سيتمكن المسافرون من التصويت فورًا."], pause: ["إيقاف التصويت مؤقتًا؟", "الأصوات المسجّلة تبقى محفوظة."],
+    finalize: ["إنهاء التصويت الآن؟", "تُفرز الأصوات الموجودة فقط، ومن لم يصوّت يفقد صوته في هذه الجولة."],
+    announce: ["إعلان الأمير الآن؟", "يظهر حفل التنصيب لكل المسافرين لحظيًا."],
+    runoff: ["فتح جولة جديدة؟", "التصويت بين المتعادلين فقط، وكل المسافرين يصوّتون من جديد."],
+    draw: ["إجراء القرعة؟", "يختار الخادم فائزًا عشوائيًا بين المتعادلين ويُعلن فورًا. لا يمكن التراجع."]
+  };
+  if (a === "reset") {
+    const ok = await modal(`<h3>إعادة الانتخابات من البداية</h3><p>تُفتح انتخابات جديدة كمسودة بكل المسافرين النشطين، وتبقى الجولات السابقة محفوظة كأرشيف. للتأكيد اكتب كلمة <b>إعادة</b>:</p><input type="text" id="cf" autocomplete="off">`, (m) => $("#cf", m).value.trim());
+    if (ok) call(() => api.admin.election(PW, "reset", ok), "بدأت انتخابات جديدة كمسودة. افتح التصويت متى ما جهزت.");
+    return;
+  }
+  const [t, d] = msgs[a] || ["تأكيد؟", ""];
+  if (await modal(`<h3>${t}</h3><p>${d}</p>`)) call(() => api.admin.election(PW, a), "تم");
+}
+
+function renderTravelers() {
+  $("#travelers").innerHTML = data.travelers.map((t) => `<form class="tr${t.active ? "" : " off"}" data-id="${t.id}">
+    <div class="trh"><div class="ph" data-photo title="تغيير الصورة">${t.photo ? `<img src="${esc(t.photo)}" alt="">` : esc(t.name.charAt(0))}</div>
+      <div style="flex:1"><b style="font-size:18px">${esc(t.name)}</b><div class="row" style="gap:6px;margin-top:4px"><span class="tag">رقم ${t.sort_order}</span><span class="tag ${t.has_pin ? "ok" : "no"}">${t.has_pin ? "الرمز معيّن" : "بدون رمز"}</span>${t.voted ? '<span class="tag ok">صوّت</span>' : ""}</div></div></div>
+    <div class="two"><label class="f">الاسم<input type="text" name="name" value="${esc(t.name)}" maxlength="40" required></label><label class="f">رقم المرشح<input type="number" name="sort_order" value="${t.sort_order}" min="0" max="99"></label></div>
+    <label class="f">اللقب الفكاهي<input type="text" name="title" value="${esc(t.title)}" maxlength="40"></label>
+    <label class="f">الشعار الانتخابي<textarea name="slogan" maxlength="120">${esc(t.slogan)}</textarea></label>
+    <label class="row" style="gap:8px;font-weight:700"><input type="checkbox" name="active" ${t.active ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--red)"> مسافر نشط</label>
+    <div class="row"><button class="btn p" type="submit">حفظ</button>${t.photo ? '<button class="btn" type="button" data-nophoto>إزالة الصورة</button>' : ""}<button class="btn" type="button" data-del style="margin-inline-start:auto">حذف</button></div>
+    <div class="pinrow"><label class="f">رمز دخول جديد (٤ أرقام)<input type="text" name="pin" inputmode="numeric" maxlength="4" pattern="\\d{4}" autocomplete="off"></label><button class="btn" type="button" data-rand>عشوائي</button><button class="btn r" type="button" data-pin>تعيين</button></div>
+  </form>`).join("");
+  $$("#travelers .tr").forEach((f) => {
+    const id = +f.dataset.id;
+    f.onsubmit = (e) => { e.preventDefault(); const fd = new FormData(f); call(() => api.admin.saveTraveler(PW, { id, name: fd.get("name").trim(), title: fd.get("title").trim(), slogan: fd.get("slogan").trim(), sort_order: +fd.get("sort_order") || id, active: !!fd.get("active") }), "تم الحفظ"); };
+    $("[data-photo]", f).onclick = () => pickPhoto(id);
+    const np = $("[data-nophoto]", f); if (np) np.onclick = () => call(() => api.admin.saveTraveler(PW, { ...tObj(id), photo: "" }), "أُزيلت الصورة");
+    $("[data-del]", f).onclick = async () => { if (await modal(`<h3>حذف ${esc(nameOf(id))}؟</h3><p>لا يمكن التراجع. إذا شارك في انتخابات، عطّله بدلًا من الحذف.</p>`)) call(() => api.admin.deleteTraveler(PW, id), "تم الحذف"); };
+    $("[data-rand]", f).onclick = () => { $("[name=pin]", f).value = String(Math.floor(1000 + Math.random() * 9000)); };
+    $("[data-pin]", f).onclick = async () => {
+      const pin = $("[name=pin]", f).value.trim(); if (!/^\d{4}$/.test(pin)) return toast(ERR.pin_format);
+      const r = await call(() => api.admin.setPin(PW, id, pin), "تم تعيين الرمز");
+      if (r) inviteModal(id, pin);
+    };
+  });
+}
+const tObj = (id) => { const t = data.travelers.find((x) => x.id === id); return { id, name: t.name, title: t.title, slogan: t.slogan, sort_order: t.sort_order, active: t.active }; };
+
+async function inviteModal(id, pin) {
+  const msg = `هلا ${nameOf(id)} 👋\nانتخابات أمير رحلتنا لتركيا بدأت!\nادخل الرابط واختر اسمك:\n${siteURL()}\nرمز دخولك الشخصي: ${pin}\n(لا تعطيه أحد 🤫)`;
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div><h3>رسالة الدعوة لـ${esc(nameOf(id))}</h3><p>أرسلها له على الخاص. الرمز لن يظهر مرة ثانية.</p><div class="msg">${esc(msg)}</div><div class="row"><button class="btn p" type="button" data-copy>نسخ الرسالة</button><a class="btn g" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">فتح واتساب</a><button class="btn" type="button" data-close>إغلاق</button></div></div>`;
+  document.body.appendChild(m);
+  $("[data-close]", m).onclick = () => m.remove();
+  $("[data-copy]", m).onclick = async () => { try { await navigator.clipboard.writeText(msg); toast("انسخت الرسالة"); } catch (e) { toast("ظلّل النص وانسخه يدويًا"); } };
+}
+
+let photoFor = null;
+function pickPhoto(id) { photoFor = id; $("#file").value = ""; $("#file").click(); }
+$("#file").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f || photoFor == null) return;
+  try {
+    const url = URL.createObjectURL(f); const img = new Image(); img.src = url; await img.decode();
+    const S = 360, s = Math.min(img.width, img.height); const c = document.createElement("canvas"); c.width = c.height = S;
+    c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, S, S); URL.revokeObjectURL(url);
+    const photo = c.toDataURL("image/jpeg", 0.84);
+    call(() => api.admin.saveTraveler(PW, { ...tObj(photoFor), photo }), "تم رفع الصورة");
+  } catch (err) { toast("تعذّر قراءة الصورة، جرّب صورة JPG أو PNG."); }
+});
+$("#addTr").onclick = async () => {
+  const name = await modal(`<h3>إضافة مسافر</h3><p>يُضاف للانتخابات القادمة. إذا التصويت مفتوح، تحتاج إعادة الانتخابات ليشارك.</p><input type="text" id="nn" maxlength="40" placeholder="الاسم">`, (m) => $("#nn", m).value.trim());
+  if (name) call(() => api.admin.saveTraveler(PW, { name, title: "", slogan: "", active: true }), "أُضيف المسافر، عيّن له رمزًا");
+};
+
+function renderPhases() {
+  const P = [["election", "المرحلة الأولى: انتخاب أمير الرحلة", "تعمل الآن"], ["suggestions", "المرحلة الثانية: اقتراحات الأماكن", "الفطور، الغداء، العشاء، المقاهي، التمشية، المعالم، المغامرات، التسوق"], ["places_vote", "المرحلة الثالثة: التصويت على المقترحات", "ترتيب الأماكن حسب تفضيلات المسافرين"], ["schedule", "المرحلة الرابعة: الجدول اليومي", "يعتمده أمير الرحلة"], ["final_program", "المرحلة الخامسة: البرنامج النهائي", "الخرائط والمواقع والمواعيد"]];
+  const ph = data.phases || {};
+  $("#phases").innerHTML = P.map(([k, t, d]) => `<label class="sw"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" data-ph="${k}" ${k === "election" || ph[k] ? "checked" : ""} ${k === "election" ? "disabled" : ""}></label>`).join("");
+  $$("[data-ph]").forEach((c) => (c.onchange = () => { const next = { ...ph }; $$("[data-ph]").forEach((x) => (next[x.dataset.ph] = x.checked)); call(() => api.admin.setPhases(PW, next), "حُفظت إعدادات المراحل"); }));
+}
+
+$("#pwForm").onsubmit = async (e) => {
+  e.preventDefault(); const n = $("#newPw").value;
+  if (n.length < 8) return toast(ERR.weak);
+  const r = await call(() => api.admin.changePassword(PW, n), "تم تغيير كلمة المرور"); if (r) { PW = n; $("#newPw").value = ""; }
+};
+
+function logout() { PW = ""; data = null; $("#app").hidden = true; $("#login").hidden = false; $("#pw").value = ""; }
+$("#logout").onclick = logout;
+
+$("#loginForm").onsubmit = async (e) => {
+  e.preventDefault(); const pw = $("#pw").value; const err = $("#loginErr"); err.textContent = "";
+  try {
+    const r = await api.admin.login(pw);
+    if (!r.ok) { err.textContent = errMsg(r); return; }
+    PW = pw; $("#login").hidden = true; $("#app").hidden = false; await load();
+  } catch (ex) { err.textContent = "تعذّر الاتصال: " + ex.message; }
+};
+
+(async () => {
+  try {
+    api = await window.AzwaAPI; if (api.preview) $("#pbar").hidden = false;
+    let t; api.subscribe(() => { if (!PW) return; clearTimeout(t); t = setTimeout(() => load().catch(() => {}), 400); });
+  } catch (e) { $("#loginErr").textContent = "تعذّر تحميل الاتصال بقاعدة البيانات. تحقق من config.js."; }
+})();
+}
+</script>
+</body>
+</html>
