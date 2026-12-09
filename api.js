@@ -51,6 +51,28 @@
         document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
         return () => { clearInterval(t); sb.removeChannel(ch); };
       },
+      p2: {
+        async state() {
+          const { data, error } = await sb.from("phase2_state").select("*").eq("id", 1).maybeSingle();
+          if (error) throw new Error(error.message);
+          return data;
+        },
+        list: (id, pin) => rpc("list_suggestions", { p_id: id ?? null, p_pin: pin ?? null }),
+        add: (id, pin, p) => rpc("add_suggestion", { p_id: id, p_pin: pin, p }),
+        update: (id, pin, sid, p) => rpc("update_suggestion", { p_id: id, p_pin: pin, p_sid: sid, p }),
+        remove: (id, pin, sid) => rpc("delete_suggestion", { p_id: id, p_pin: pin, p_sid: sid }),
+        setOwner: (id, pin, cat, owner) => rpc("amir_set_owner", { p_id: id, p_pin: pin, p_category: cat, p_owner: owner }),
+        subscribe(cb) {
+          let last = "";
+          const push = (s) => { if (s && s.updated_at !== last) { last = s.updated_at; cb(s); } };
+          const ch = sb.channel("phase2_changes")
+            .on("postgres_changes", { event: "*", schema: "public", table: "phase2_state" }, (p) => push(p.new)).subscribe();
+          const poll = () => this.state().then(push).catch(() => {});
+          const t = setInterval(poll, 20000);
+          document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+          return () => { clearInterval(t); sb.removeChannel(ch); };
+        }
+      },
       verify: (id, pin) => rpc("verify_traveler", { p_id: id, p_pin: pin }),
       vote: (id, pin, cand) => rpc("cast_vote", { p_voter: id, p_pin: pin, p_candidate: cand }),
       admin: {
@@ -61,7 +83,8 @@
         setPin: (pw, id, pin) => rpc("admin_set_pin", { p_pw: pw, p_id: id, p_pin: pin }),
         election: (pw, action, confirm) => rpc("admin_election", { p_pw: pw, p_action: action, p_confirm: confirm || null }),
         setPhases: (pw, phases) => rpc("admin_set_phases", { p_pw: pw, p_phases: phases }),
-        changePassword: (pw, n) => rpc("admin_change_password", { p_pw: pw, p_new: n })
+        changePassword: (pw, n) => rpc("admin_change_password", { p_pw: pw, p_new: n }),
+        p2: (pw, action, p) => rpc("admin_phase2", { p_pw: pw, p_action: action, p: p || {} })
       }
     };
   }
@@ -79,7 +102,8 @@
       pins: { 1: "1111", 2: "2222", 3: "3333", 4: "4444", 5: "5555" },
       elections: [{ id: 1, round: 1, status: "open", candidate_ids: [1, 2, 3, 4, 5], voter_ids: [1, 2, 3, 4, 5], auto_announce: true }],
       ballots: [], votes: [],
-      phases: { election: true, suggestions: false, places_vote: false, schedule: false, final_program: false },
+      phases: { election: true, suggestions: true, places_vote: false, schedule: false, final_program: false },
+      sug: [], owners: { breakfast: 3, lunch: 5, dinner: 1, shopping: 3, activities: 2, walks: 4 }, p2closed: false, deadline: null,
       adminPw: "preview123"
     };
     const subs = new Set();
@@ -100,6 +124,24 @@
       };
     }
     function emit() { const s = publicState(); subs.forEach((cb) => setTimeout(() => cb(s), 60)); }
+    const subs2 = new Set();
+    const CATS = ["breakfast", "lunch", "dinner", "walks", "shopping", "activities"];
+    function p2state() {
+      const counts = {}; db.sug.forEach((x) => (counts[x.category] = (counts[x.category] || 0) + 1));
+      return { closed: db.p2closed, deadline: db.deadline, total: db.sug.length, counts, owners: { ...db.owners }, updated_at: new Date().toISOString() + Math.random() };
+    }
+    function emit2() { const s = p2state(); subs2.forEach((cb) => setTimeout(() => cb(s), 60)); }
+    const p2open = () => db.phases.suggestions && !db.p2closed && (!db.deadline || Date.now() < Date.parse(db.deadline));
+    const amir = () => { const e = [...db.elections].reverse().find((x) => x.status === "announced" && x.winner_id); return e ? e.winner_id : null; };
+    const norm = (n) => String(n || "").replace(/\s+/g, "").toLowerCase();
+    function clean(p) {
+      return { category: p.category, name: String(p.name || "").trim(), area: String(p.area || "").trim(), maps_url: String(p.maps_url || "").trim(),
+        note: String(p.note || "").trim(), price: Math.max(0, Math.min(3, +p.price || 0)), photo: p.photo || "" };
+    }
+    function valid(c) {
+      return CATS.includes(c.category) && c.name.length >= 2 && c.name.length <= 60 && c.area.length <= 40 && c.note.length <= 160 &&
+        (!c.maps_url || /^https:\/\//.test(c.maps_url));
+    }
 
     function finalize(e) {
       const rows = e.candidate_ids.map((id) => ({ id, votes: db.votes.filter((v) => v.e === e.id && v.c === id).length }))
@@ -143,6 +185,38 @@
         db.ballots.push({ e: e.id, v: id }); db.votes.push({ e: e.id, c: cand });
         if (voted(e).length >= e.voter_ids.length) finalize(e);
         emit(); return ok();
+      },
+      p2: {
+        state: async () => p2state(),
+        async list(id, pin) {
+          const me = id && checkPin(id, pin).ok;
+          return db.sug.slice().sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).map(({ author, ...x }) => ({ ...x, mine: !!me && author === id }));
+        },
+        async add(id, pin, p) {
+          if (!checkPin(id, pin).ok) return no("bad_pin"); if (!p2open()) return no("closed");
+          const c = clean(p); if (!valid(c)) return no("invalid");
+          if (db.sug.some((x) => x.category === c.category && norm(x.name) === norm(c.name))) return no("duplicate");
+          const sid = "s" + Date.now() + Math.random().toString(36).slice(2, 6);
+          db.sug.push({ id: sid, ...c, author: id, created_at: new Date().toISOString() }); emit2(); return ok({ id: sid });
+        },
+        async update(id, pin, sid, p) {
+          if (!checkPin(id, pin).ok) return no("bad_pin"); if (!p2open()) return no("closed");
+          const x = db.sug.find((y) => y.id === sid && y.author === id); if (!x) return no("not_yours");
+          const c = clean(p); if (!valid(c)) return no("invalid");
+          if (db.sug.some((y) => y.id !== sid && y.category === c.category && norm(y.name) === norm(c.name))) return no("duplicate");
+          if (!("photo" in p)) delete c.photo; Object.assign(x, c); emit2(); return ok();
+        },
+        async remove(id, pin, sid) {
+          if (!checkPin(id, pin).ok) return no("bad_pin"); if (!p2open()) return no("closed");
+          const n = db.sug.length; db.sug = db.sug.filter((y) => !(y.id === sid && y.author === id));
+          if (db.sug.length === n) return no("not_yours"); emit2(); return ok();
+        },
+        async setOwner(id, pin, cat, owner) {
+          if (!checkPin(id, pin).ok) return no("bad_pin"); if (amir() !== id) return no("not_amir");
+          if (!CATS.includes(cat)) return no("invalid");
+          if (owner == null) delete db.owners[cat]; else db.owners[cat] = owner; emit2(); return ok();
+        },
+        subscribe(cb) { subs2.add(cb); return () => subs2.delete(cb); }
       },
       /* للمعاينة فقط: صوت عشوائي من مسافر آخر لم يصوّت */
       simulateOther(exceptId) {
@@ -215,6 +289,16 @@
           emit(); return ok();
         },
         async setPhases(pw, phases) { if (!adminGuard(pw)) return no("bad_password"); db.phases = { ...phases, election: true }; emit(); return ok(); },
+        async p2(pw, action, p = {}) {
+          if (!adminGuard(pw)) return no("bad_password");
+          if (action === "list") return ok({ items: db.sug.map(({ author, photo, ...x }) => ({ ...x, has_photo: !!photo })) });
+          if (action === "close") db.p2closed = true; else if (action === "open") db.p2closed = false;
+          else if (action === "deadline") db.deadline = p.deadline || null;
+          else if (action === "delete") db.sug = db.sug.filter((x) => x.id !== p.id);
+          else if (action === "owner") { if (p.traveler_id) db.owners[p.category] = +p.traveler_id; else delete db.owners[p.category]; }
+          else return no("unknown_action");
+          emit2(); return ok();
+        },
         async changePassword(pw, n) {
           if (!adminGuard(pw)) return no("bad_password"); if ((n || "").length < 8) return no("weak"); db.adminPw = n; return ok();
         }
