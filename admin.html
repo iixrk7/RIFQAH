@@ -167,7 +167,7 @@ async function load() {
   const r = await api.admin.overview(PW);
   if (!r.ok) { toast(errMsg(r)); logout(); return; }
   r.p2 = null; r.sug = [];
-  try { const [st, li] = await Promise.all([api.p2.state(), api.admin.p2(PW, "list")]); r.p2 = st; r.sug = li.ok ? li.items : []; } catch (e) {}
+  try { const [st, li] = await Promise.all([api.p2.state(), api.admin.p2(PW, "list")]); r.p2 = st; r.sug = li.ok ? li.items : []; r.prog = li.progress || {}; r.rateable = li.rateable || {}; } catch (e) {}
   data = r; renderP2Admin(); renderStatus(); if (!$("#travelers").contains(document.activeElement)) renderTravelers(); renderPhases();
 }
 
@@ -183,6 +183,13 @@ function renderP2Admin() {
   const state = !live ? ["مخفي عن المسافرين", ""] : st.closed ? ["مقفل يدويًا", "paused"] : past ? ["انتهى الموعد", "tie"] : ["مفتوح للاقتراحات", "open"];
   const owners = st.owners || {};
   box.innerHTML = `<div class="status"><div><h2>دفتر الرحلة (المرحلة الثانية)</h2><span class="pill ${state[1]}">${state[0]}</span></div><div class="big">${st.total || 0}<small> مقترح</small></div></div>
+    ${"stage" in st ? `<div style="margin:16px 0;padding:14px;border:1.5px solid var(--gold);border-radius:14px">
+      <b>المرحلة الحالية للمسافرين</b>
+      <div class="row" style="margin-top:10px">${[["suggest", "الاقتراحات"], ["vote", "التصويت"], ["pick", "اختيار المسؤولين"], ["schedule", "جدول الرحلة"]].map(([k, l]) => `<button class="btn ${st.stage === k ? "p" : ""}" type="button" data-stg="${k}">${l}</button>`).join("")}</div>
+      <p class="hint" style="margin:10px 0 0">نتائج التصويت تظهر للجميع عند الانتقال إلى «اختيار المسؤولين».</p>
+      ${st.stage === "vote" ? `<p style="margin:12px 0 6px;font-weight:700">تقدّم التصويت</p><ul class="chips">${data.travelers.filter((t) => t.active).map((t) => { const n = +(data.prog?.[t.id] || 0), m = +(data.rateable?.[t.id] || 0); return `<li class="${m && n >= m ? "y" : ""}">${esc(t.name)}: ${n} من ${m}</li>`; }).join("")}</ul>` : ""}
+      <form class="row" id="daysForm" style="margin-top:8px"><label class="f" style="flex:0 1 180px">عدد أيام الرحلة<input type="number" id="daysN" min="1" max="30" value="${st.days || 5}"></label><button class="btn" type="submit" style="align-self:end">حفظ</button></form>
+    </div>` : ""}
     <p class="hint" style="margin-top:12px">المقترحات بدون أسماء، حتى هنا. الظهور للمسافرين يتحكم فيه مفتاح «المرحلة الثانية» في قسم مراحل الموقع.</p>
     <div class="row">${st.closed ? '<button class="btn r" type="button" data-p2a="open">إعادة فتح الاقتراحات</button>' : '<button class="btn" type="button" data-p2a="close">قفل الاقتراحات الآن</button>'}</div>
     <form class="row" id="dlForm" style="margin-top:14px"><label class="f" style="flex:1 1 240px">آخر موعد (بتوقيت الرياض)<input type="datetime-local" id="dl" value="${riyadhLocal(st.deadline)}" style="min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font:inherit"></label><button class="btn p" type="submit" style="align-self:end">حفظ الموعد</button><button class="btn" type="button" id="dlClear" style="align-self:end">بدون موعد</button></form>
@@ -190,6 +197,8 @@ function renderP2Admin() {
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px">${CATS.map(([k, l]) => `<label class="f">مسؤول ${l}<select data-ow="${k}" style="min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:0 8px"><option value="">بدون</option>${data.travelers.map((t) => `<option value="${t.id}" ${+owners[k] === t.id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></label>`).join("")}</div>
     <h3 style="margin:22px 0 8px;font-size:17px">المقترحات</h3>
     ${(data.sug || []).length ? `<div style="display:grid;gap:8px">${data.sug.map((x) => `<div class="row" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);flex-wrap:nowrap"><div style="flex:1"><span class="tag">${esc(catName(x.category))}</span> <b>${esc(x.name)}</b>${x.area ? ` <span style="color:var(--muted)">· ${esc(x.area)}</span>` : ""}${x.price ? ` <span style="color:var(--muted)">· ${"₺".repeat(x.price)}</span>` : ""}${x.has_photo ? ' <span class="tag">صورة</span>' : ""}${x.note ? `<div style="color:var(--muted);font-size:14px">${esc(x.note)}</div>` : ""}</div><button class="btn" type="button" data-sdel="${esc(x.id)}">حذف</button></div>`).join("")}</div>` : '<p class="hint">ما فيه مقترحات للحين.</p>'}`;
+  $$("[data-stg]", box).forEach((b) => (b.onclick = async () => { if (await modal(`<h3>نقل المسافرين إلى «${b.textContent}»؟</h3><p>يتغيّر الموقع عند الجميع فورًا.</p>`)) call(() => api.admin.p2(PW, "stage", { stage: b.dataset.stg }), "تغيّرت المرحلة"); }));
+  const df = $("#daysForm", box); if (df) df.onsubmit = (e) => { e.preventDefault(); call(() => api.admin.p2(PW, "days", { days: +$("#daysN", box).value }), "انحفظ عدد الأيام"); };
   $$("[data-p2a]", box).forEach((b) => (b.onclick = () => call(() => api.admin.p2(PW, b.dataset.p2a), b.dataset.p2a === "close" ? "انقفلت الاقتراحات" : "انفتحت الاقتراحات")));
   $("#dlForm", box).onsubmit = (e) => { e.preventDefault(); const v = $("#dl", box).value; if (!v) return toast("اختر التاريخ والوقت"); call(() => api.admin.p2(PW, "deadline", { deadline: v + ":00+03:00" }), "انحفظ الموعد"); };
   $("#dlClear", box).onclick = () => call(() => api.admin.p2(PW, "deadline", { deadline: "" }), "الاقتراحات بدون موعد نهائي");

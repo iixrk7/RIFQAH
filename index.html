@@ -224,6 +224,50 @@ body.inhero .fab{opacity:0;pointer-events:none}
 .cathead h2{margin:0!important;text-align:start!important}
 .cathead p{margin:2px 0 0;color:var(--muted)}
 .cathead p b{color:var(--ink)}
+.pbar .demo{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%}
+.pbar .demo button{background:transparent;color:#3b2d12;border:1.5px solid #3b2d12}
+.pbar .demo button.on{background:#3b2d12;color:#f8f3e9}
+.deckp{text-align:center;color:var(--muted);font-weight:700;margin:0 0 12px}
+.deck{max-width:380px;margin:0 auto;touch-action:pan-y;user-select:none;cursor:grab}
+.deck .pc{transition:transform .2s}
+.rate{display:flex;justify-content:center;gap:12px;margin:20px auto 6px;max-width:420px}
+.rate button{flex:1;min-height:72px;border-radius:18px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;font-size:15px;cursor:pointer;display:grid;place-items:center;gap:2px;padding:8px}
+.rate button span{font-size:26px;line-height:1}
+.rate .r2{border-color:var(--gold);background:rgba(198,161,91,.14)}
+.rate .r0{border-color:rgba(185,28,46,.4)}
+.hint2{text-align:center;color:var(--muted);font-size:14px;margin:6px 0}
+.myr{max-width:560px;margin:18px auto 0;display:grid;gap:8px}
+.myrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;min-height:38px;padding:0 12px;font-weight:700;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sh{font-size:19px;margin:28px 0 12px;text-align:center}
+.rank{max-width:640px;margin:0 auto;display:grid;gap:10px}
+.rk{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rk .rn{width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:900}
+.rk b{display:block}.rk small{color:var(--muted)}
+.rk .track{margin-top:6px;height:8px}.rk .track i{opacity:1}
+.rk .rs{font-size:13.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pickbox{max-width:640px;margin:0 auto;background:var(--paper);border:1.5px solid var(--gold);border-radius:20px;padding:6px 16px 16px}
+.slots{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:7.5em minmax(0,1fr) 8.5em;gap:10px;align-items:center}
+.slot.ro{grid-template-columns:7.5em minmax(0,1fr);background:var(--bg);border-radius:12px;padding:10px 12px}
+.slot select,.slot input{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:0 8px;width:100%}
+@media(max-width:520px){.slot{grid-template-columns:1fr 8em}.slot b{grid-column:1/-1}.slot.ro{grid-template-columns:1fr}}
+.days{justify-content:center}
+.tl{list-style:none;max-width:640px;margin:20px auto 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:calc(5.6em + 22px);width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:5.6em 44px minmax(0,1fr);gap:0 12px;align-items:start;margin-bottom:18px;position:relative}
+.tl time{font-weight:900;font-size:17px;text-align:end;padding-top:10px;white-space:nowrap}
+.tl .dot{width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px var(--bg);position:relative;z-index:1}
+.tl .dot svg{width:22px;height:22px}
+.tl .ev{background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:14px;padding:10px 14px}
+.tl .ev small{display:block;color:var(--muted);font-weight:700}
+.tl .ev b{display:block;font-size:18px;line-height:1.35}
+.tl .ev span{display:inline-flex;gap:4px;align-items:center;color:var(--muted);font-size:14px}
+.tl .ev p{margin:4px 0 0;font-size:14.5px}
+.tl .ev a{color:var(--red);font-weight:800;text-decoration:none;font-size:14px}
+@media(max-width:420px){.tl li{grid-template-columns:4.6em 38px minmax(0,1fr);gap:0 8px}.tl::before{inset-inline-start:calc(4.6em + 27px)}.tl .dot{width:38px;height:38px}.tl time{font-size:15px}}
 .board{max-width:980px;margin:0 auto 34px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px}
 .board h3{margin:0 0 4px;font-size:20px;text-align:center}
 .board p{margin:0 0 16px;text-align:center;color:var(--muted);font-size:14.5px}
@@ -538,7 +582,8 @@ function render() {
   const ann = S.st?.status === "announced"; const p2 = p2visible();
   $("#heroCta").textContent = p2 ? "افتح دفتر الرحلة" : ann ? "شاهد إعلان الأمير" : "صوّت لأمير الرحلة";
   $(".hero h1").textContent = p2 ? "إسطنبول تنتظرنا.. وين نروح؟" : "قبل لا نحزم الشنط.. من أميرنا؟";
-  $(".lede").innerHTML = p2 ? "<span>حط اقتراحاتك للفطور والغداء والعشاء والتمشية والقهوة والتسوق والفعاليات.</span>"
+  const LEDE = { suggest: "حط اقتراحاتك للفطور والغداء والعشاء والتمشية والقهوة والتسوق والفعاليات.", vote: "انتهت الاقتراحات، وجا وقت التصويت عليها.", pick: "المسؤولين يختارون أماكن الرحلة من الأعلى تصويتًا.", schedule: "الجدول جاهز.. يوم يوم وساعة ساعة." };
+  $(".lede").innerHTML = p2 ? `<span>${LEDE[S.p2?.stage || "suggest"]}</span>`
     : "<span>خمسة مسافرين، وجهة وحدة، وعرش ما يتسع إلا لواحد.</span><span>صوّت للي تشوفه قد المسؤولية، والله يعيننا على اختياراتكم!</span>";
   renderP2();
 }
@@ -972,7 +1017,7 @@ const P2ERR = { closed: "انقفلت الاقتراحات", duplicate: "هذا 
 const p2err = (r) => P2ERR[r?.error] || "صار خلل بسيط، جرّب مرة ثانية.";
 
 const p2visible = () => !!(S.p2 && S.st?.phases?.suggestions);
-const p2open = () => p2visible() && !S.p2.closed && (!S.p2.deadline || Date.now() < Date.parse(S.p2.deadline));
+const p2open = () => p2visible() && (S.p2.stage || "suggest") === "suggest" && !S.p2.closed && (!S.p2.deadline || Date.now() < Date.parse(S.p2.deadline));
 const amirId = () => (S.st?.status === "announced" ? S.st.winner_id : null);
 
 function arCount(n, one, two, few, many) { return n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`; }
@@ -995,7 +1040,7 @@ function deadlineLabel() {
 
 async function loadSug() {
   try { S.sug = await S.api.p2.list(S.me?.id ?? null, S.me?.pin ?? null); } catch (e) { S.sug = S.sug || []; }
-  renderP2();
+  await loadP3(); renderP2();
 }
 
 function sugCard(x, open) {
@@ -1017,7 +1062,9 @@ function renderP2() {
   if (!vis) return;
   const list = S.sug || []; const counts = S.p2.counts || {}; const owners = S.p2.owners || {}; const open = p2open();
   const valid = CATS.concat(OLDCATS).map((c) => c[0]);
-  const cat = valid.includes(S.cat) ? S.cat : null;
+  const cat = valid.includes(S.cat) ? S.cat : null; const stg = STAGE();
+  if (stg === "schedule") return renderSchedule(sec);
+  if (cat && (stg === "vote" || stg === "pick")) return renderStageCat(sec, cat);
   const ownerName = (k) => (owners[k] ? esc(nameOf(+owners[k])) : "لم يُحدد");
   const meta = `<div class="p2meta"><span class="chip ${open ? "hot" : "off"}" id="cd">${countdownText()}</span>${S.p2.deadline && open ? `<span class="chip">آخر موعد: ${esc(deadlineLabel())}</span>` : ""}</div>`;
   if (!cat) {
@@ -1025,11 +1072,14 @@ function renderP2() {
       const n = counts[k] || 0; const mine = S.me && +owners[k] === S.me.id;
       return `<button class="tile" type="button" data-cat="${k}" style="--c:${c}"><span class="ic">${ico(k)}</span>
         <span class="tt"><b>${l}</b><small>المسؤول: ${ownerName(k)}${mine ? ' <em>(أنت)</em>' : ""}</small></span>
-        <span class="n">${n ? arCount(n, "اقتراح واحد", "اقتراحين", "اقتراحات", "اقتراحًا") : "ولا اقتراح"}</span></button>`;
+        <span class="n">${stg !== "suggest" ? stageTileNote(k) : n ? arCount(n, "اقتراح واحد", "اقتراحين", "اقتراحات", "اقتراحًا") : "ولا اقتراح"}</span></button>`;
     }).join("");
-    sec.innerHTML = `<div class="view"><div class="orn">${STAR}</div><h2>وين نروح في إسطنبول؟</h2>
-      <p class="sub">اختر القسم وحط اقتراحاتك، بدون أسماء. بعدها نصوّت على الاقتراحات، وكل مسؤول يختار أماكن قسمه لجدول الرحلة.</p>
-      ${meta}<div class="tiles">${tiles}</div></div>`;
+    const SUBS = { suggest: ["وين نروح في إسطنبول؟", "اختر القسم وحط اقتراحاتك، بدون أسماء. بعدها نصوّت على الاقتراحات، وكل مسؤول يختار أماكن قسمه لجدول الرحلة."],
+      vote: ["وقت التصويت!", "ادخل كل قسم وقيّم الاقتراحات واحد واحد: أبيه، ما يفرق، أو لا. التصويت سري، وما تقيّم اقتراحاتك أنت."],
+      pick: ["المسؤولين يختارون", "خلص التصويت. كل مسؤول يختار من الأعلى تصويتًا في قسمه، ويوزّعها على أيام الرحلة."] };
+    sec.innerHTML = `<div class="view"><div class="orn">${STAR}</div><h2>${SUBS[stg][0]}</h2>
+      <p class="sub">${SUBS[stg][1]}</p>
+      ${stg === "suggest" ? meta : ""}<div class="tiles">${tiles}</div></div>`;
     $$("[data-cat]", sec).forEach((b) => (b.onclick = () => goCat(b.dataset.cat)));
     return;
   }
@@ -1059,6 +1109,107 @@ function goCat(k) {
   try { if (k) location.hash = k; else if (location.hash) history.pushState("", document.title, location.pathname + location.search); } catch (e) {}
   renderP2(); $("#p2").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
 }
+/* ───────── المراحل ٣-٥: التصويت، اختيار المسؤول، جدول الرحلة ───────── */
+const STAGE = () => S.p2?.stage || "suggest";
+const DAYN = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"];
+const DEF_TIME = { breakfast: "10:00", lunch: "14:30", dinner: "21:00", walks: "17:00", shopping: "19:00", activities: "12:00" };
+const RATE = [["0", "لا", "👎"], ["1", "ما يفرق", "🤷"], ["2", "أبيه", "😍"]];
+const time12 = (t) => { const [h, m] = (t || "00:00").split(":").map(Number); const ap = h < 12 ? "ص" : "م"; const hh = h % 12 || 12; return `${hh}:${String(m).padStart(2, "0")} ${ap}`; };
+const sugById = (id) => (S.sug || []).find((x) => String(x.id) === String(id));
+
+async function loadP3() {
+  const p2 = S.api.p2; const st = STAGE();
+  try {
+    if (st === "vote" && S.me) S.rat = await p2.myRatings(S.me.id, S.me.pin);
+    if (st === "pick" || st === "schedule") { S.res = await p2.results(); S.picks = await p2.picks(); }
+  } catch (e) {}
+}
+function rankedIn(cat) {
+  const r = S.res || {};
+  return (S.sug || []).filter((x) => x.category === cat).map((x) => ({ x, ...(r[x.id] || { score: 0, n: 0, likes: 0 }) })).sort((a, b) => b.score - a.score || b.likes - a.likes);
+}
+
+function stageTileNote(k) {
+  const st = STAGE(); const items = (S.sug || []).filter((x) => x.category === k);
+  if (st === "vote") {
+    const can = items.filter((x) => !x.mine); const done = can.filter((x) => (S.rat || {})[x.id] != null).length;
+    return can.length ? (done === can.length ? "✓ خلّصت التقييم" : `قيّمت ${done} من ${can.length}`) : "ما فيه شي تقيّمه";
+  }
+  if (st === "pick") { const n = Object.keys((S.picks || {})[k] || {}).length; return n ? `اختار ${n} من ${S.p2.days} أيام` : "بانتظار المسؤول"; }
+  return "";
+}
+
+function renderStageCat(sec, cat) {
+  const st = STAGE(); const [k, l, c] = catOf(cat); const owners = S.p2.owners || {};
+  const head = `<button class="back" type="button" data-back>→ كل الأقسام</button>
+    <div class="cathead" style="--c:${c}"><span class="ic">${ico(k)}</span><div><h2>${l}</h2><p>المسؤول: <b>${owners[k] ? esc(nameOf(+owners[k])) : "لم يُحدد"}</b></p></div></div>`;
+  if (st === "vote") {
+    const items = (S.sug || []).filter((x) => x.category === cat && !x.mine); const rat = S.rat || {};
+    const next = items.find((x) => rat[x.id] == null); const done = items.filter((x) => rat[x.id] != null).length;
+    let body;
+    if (!items.length) body = `<div class="empty"><b>ما فيه اقتراحات تقيّمها هنا</b>اقتراحاتك أنت ما تصوّت عليها.</div>`;
+    else if (next) body = `<p class="deckp">قيّمت ${done} من ${items.length}</p><div class="deck" id="deck">${sugCard(next, false)}</div>
+      <div class="rate">${RATE.map(([v, t, e]) => `<button type="button" data-rate="${v}" class="r${v}"><span>${e}</span>${t}</button>`).join("")}</div>
+      <p class="hint2">اسحب البطاقة يمين لـ«أبيه» ويسار لـ«لا»</p>`;
+    else body = `<div class="empty"><b>خلّصت تقييم ${l} 🎉</b>تقدر تغيّر رأيك لين يقفل التصويت.</div>
+      <div class="myr">${items.map((x) => `<div class="myrow"><b>${esc(x.name)}</b><span class="seg">${RATE.map(([v, t]) => `<button type="button" data-re="${esc(x.id)}" data-v="${v}" aria-pressed="${String(rat[x.id]) === v}">${t}</button>`).join("")}</span></div>`).join("")}</div>`;
+    sec.innerHTML = `<div class="view">${head}${body}</div>`;
+    const vote = async (sid, v) => {
+      try { const r = await S.api.p2.rate(S.me.id, S.me.pin, sid, +v); if (!r.ok) return toast(p2err(r)); S.rat = { ...S.rat, [sid]: +v }; renderP2(); } catch (e) { toast("تعذّر الاتصال"); }
+    };
+    $$("[data-rate]", sec).forEach((b) => (b.onclick = () => flyCard(b.dataset.rate, () => vote(next.id, b.dataset.rate))));
+    $$("[data-re]", sec).forEach((b) => (b.onclick = () => vote(b.dataset.re, b.dataset.v)));
+    if (next) swipe($("#deck"), (dir) => flyCard(dir > 0 ? "2" : "0", () => vote(next.id, dir > 0 ? "2" : "0")));
+  } else if (st === "pick") {
+    const ranked = rankedIn(cat); const max = Math.max(1, ...ranked.map((r) => r.score)); const picks = (S.picks || {})[cat] || {};
+    const isOwner = S.me && +owners[k] === S.me.id;
+    const rank = `<h3 class="sh">نتيجة التصويت</h3><div class="rank">${ranked.map((r, i) => `<div class="rk"><span class="rn">${i + 1}</span><div><b>${esc(r.x.name)}</b>${r.x.area ? `<small>${esc(r.x.area)}</small>` : ""}<div class="track"><i style="width:${(r.score / max) * 100}%;background:${c}"></i></div></div><span class="rs">${r.likes} 😍 · ${r.score} نقطة</span></div>`).join("") || '<p class="hint2">ما فيه اقتراحات في هذا القسم.</p>'}</div>`;
+    const days = Array.from({ length: S.p2.days || 0 }, (_, i) => i + 1);
+    const slots = days.map((d) => {
+      const p = picks[d];
+      if (isOwner) return `<div class="slot"><b>اليوم ${DAYN[d - 1] || d}</b><select data-day="${d}" aria-label="مكان اليوم ${d}"><option value="">بدون</option>${ranked.map((r) => `<option value="${esc(r.x.id)}" ${p && String(p.sid) === String(r.x.id) ? "selected" : ""}>${esc(r.x.name)}</option>`).join("")}</select><input type="time" data-time="${d}" value="${p?.time || DEF_TIME[k]}" aria-label="الوقت"></div>`;
+      const x = p && sugById(p.sid);
+      return `<div class="slot ro"><b>اليوم ${DAYN[d - 1] || d}</b><span>${x ? `⭐ ${esc(x.name)} · ${time12(p.time)}` : "لم يُختر بعد"}</span></div>`;
+    }).join("");
+    sec.innerHTML = `<div class="view">${head}
+      <div class="pickbox"><h3 class="sh">${isOwner ? "قسمك: اختر مكان لكل يوم" : "اختيارات المسؤول"}</h3>${isOwner ? '<p class="hint2">الاقتراحات مرتبة حسب التصويت. اختر المكان وعدّل الوقت إذا تبي، ويُحفظ مباشرة.</p>' : ""}<div class="slots">${slots}</div></div>
+      ${rank}</div>`;
+    const save = async (d) => {
+      const sid = $(`[data-day="${d}"]`, sec).value; const tm = $(`[data-time="${d}"]`, sec).value;
+      try { const r = await S.api.p2.pick(S.me.id, S.me.pin, cat, d, sid || null, tm); if (!r.ok) return toast(p2err(r)); S.picks = await S.api.p2.picks(); toast("انحفظ"); } catch (e) { toast("تعذّر الاتصال"); }
+    };
+    $$("[data-day]", sec).forEach((s) => (s.onchange = () => save(s.dataset.day)));
+    $$("[data-time]", sec).forEach((s) => (s.onchange = () => save(s.dataset.time)));
+  }
+  $("[data-back]", sec).onclick = () => goCat(null);
+}
+
+function flyCard(v, done) {
+  const card = $("#deck .pc"); if (!card || REDUCED) return done();
+  card.style.transition = "transform .35s ease, opacity .35s"; card.style.transform = v === "2" ? "translateX(120%) rotate(14deg)" : v === "0" ? "translateX(-120%) rotate(-14deg)" : "translateY(-40px) scale(.9)"; card.style.opacity = "0";
+  setTimeout(done, 300);
+}
+function swipe(el, cb) {
+  if (!el) return; let x0 = null, dx = 0; const card = () => $(".pc", el);
+  el.addEventListener("pointerdown", (e) => { if (e.target.closest("a,button")) return; x0 = e.clientX; dx = 0; try { el.setPointerCapture(e.pointerId); } catch (er) {} });
+  el.addEventListener("pointermove", (e) => { if (x0 == null) return; dx = e.clientX - x0; const c = card(); if (c) c.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`; });
+  const end = () => { if (x0 == null) return; x0 = null; const c = card(); if (Math.abs(dx) > 90) cb(dx > 0 ? 1 : -1); else if (c) c.style.transform = ""; };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+}
+
+function renderSchedule(sec) {
+  const days = S.p2.days || 0; const d = Math.min(days, Math.max(1, S.day || 1)); const picks = S.picks || {};
+  const items = []; Object.entries(picks).forEach(([cat, byDay]) => { const p = byDay[d]; const x = p && sugById(p.sid); if (x) items.push({ cat, x, time: p.time }); });
+  items.sort((a, b) => a.time.localeCompare(b.time));
+  const owners = S.p2.owners || {};
+  sec.innerHTML = `<div class="view"><div class="orn">${STAR}</div><h2>جدول الرحلة</h2>
+    <p class="sub">كل يوم بخط زمني واحد، من اختيارات المسؤولين بعد التصويت.</p>
+    <div class="tabs days" role="tablist">${Array.from({ length: days }, (_, i) => `<button class="tab" type="button" role="tab" data-d="${i + 1}" aria-pressed="${i + 1 === d}">اليوم ${DAYN[i] || i + 1}</button>`).join("")}</div>
+    ${items.length ? `<ol class="tl">${items.map(({ cat, x, time }) => { const [k, l, c] = catOf(cat); return `<li style="--c:${c}"><time>${time12(time)}</time><span class="dot">${ico(k)}</span><div class="ev"><small>${l}${owners[k] ? ` · اختيار ${esc(nameOf(+owners[k]))}` : ""}</small><b>${esc(x.name)}</b>${x.area ? `<span>${I_PIN} ${esc(x.area)}</span>` : ""}${x.note ? `<p>${esc(x.note)}</p>` : ""}${/^https:\/\//.test(x.maps_url || "") ? `<a href="${esc(x.maps_url)}" target="_blank" rel="noopener">افتح في الخريطة</a>` : ""}</div></li>`; }).join("")}</ol>` : `<div class="empty"><b>اليوم ${DAYN[d - 1] || d} فاضي للحين</b>بانتظار اختيارات المسؤولين.</div>`}
+  </div>`;
+  $$("[data-d]", sec).forEach((b) => (b.onclick = () => { S.day = +b.dataset.d; renderSchedule(sec); }));
+}
+
 addEventListener("hashchange", () => { const h = location.hash.slice(1); S.cat = h || null; renderP2(); });
 setInterval(() => { const c = $("#cd"); if (c && S.p2) { const t = countdownText(); if (c.textContent !== t) { c.textContent = t; if (!p2open()) renderP2(); } } }, 30000);
 
@@ -1168,7 +1319,11 @@ if (CFG.HERO_PHOTO) { const h = $(".hero"); h.classList.add("photo"); h.style.ba
     S.api = await window.AzwaAPI;
     if (S.api.preview) {
       const pb = $("#previewBar"); pb.hidden = false;
-      pb.innerHTML = `<span><b>نسخة معاينة</b> · غير مربوطة بقاعدة بيانات، والأصوات فيها لا تُحفظ.</span>`;
+      pb.innerHTML = `<span><b>نسخة معاينة</b> · بيانات تجريبية، ولا شي يُحفظ.</span><span class="codes">الرموز: تركي 1111، أحمد 2222، محمد 3333، البناوي 4444، الحقبان 5555</span>
+        <span class="demo">${[["suggest", "الاقتراحات"], ["vote", "التصويت"], ["pick", "اختيار المسؤول"], ["schedule", "جدول الرحلة"]].map(([k, l]) => `<button type="button" data-stage="${k}">${l}</button>`).join("")}</span>`;
+      S.api.p2.demoStage("suggest");
+      $$("[data-stage]", pb).forEach((b) => (b.onclick = () => { $$("[data-stage]", pb).forEach((x) => x.classList.toggle("on", x === b)); S.api.p2.demoStage(b.dataset.stage); S.cat = null; setTimeout(() => (S.me ? $("#p2") : $("#stage")).scrollIntoView({ behavior: "smooth" }), 250); }));
+      $("[data-stage=suggest]", pb).classList.add("on");
     }
     const [trav, st, p2s] = await Promise.all([S.api.travelers(), S.api.state(), S.api.p2 ? S.api.p2.state().catch(() => null) : null]);
     S.trav = trav; S.st = st; S.p2 = p2s; render();
